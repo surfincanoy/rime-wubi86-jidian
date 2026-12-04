@@ -1,0 +1,21 @@
+# 系统 / 编辑器
+.DS_Store
+._*
+.idea/
+.screenshots/
+
+# Rime 部署产物与本机状态
+build/
+installation.yaml
+user.yaml
+*.userdb/
+user.txt
+
+# 同步快照
+sync/
+
+# 大体积模型文件（用 Release / LFS 分发）
+wanxiang-lts-zh-hans.gram
+
+# 保留本文件
+!.gitignore

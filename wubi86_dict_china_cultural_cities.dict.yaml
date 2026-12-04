@@ -1,0 +1,31 @@
+---
+name: wubi86_dict_china_cultural_cities
+note: "中国国家历史文化名城 (141个)"
+version: "2022-10-30"
+last_edit_time: "2022-10-30"
+dict_grouped: true # 词库管理应用识别：标记该码表为分组模式
+sort: original     # 码表的排序方式: 权重：by_weight ，原始顺序：original
+
+# 码表内容格式：字词 键码 权重 (中间是 Tab，不是空格)
+# '#' 开头的只是注释，注释需另起一行写，不能在词条后面写
+# '##' 两个 # 开头的会被识别为分组名，其后跟的词条就是该组的内容
+
+...
+## 城市
+阆中	uykh
+镇远	qffq
+韩城	fjfd
+平遥	guer
+常熟	ipyb
+新绛	usxt
+邹城	qvfd
+雷州	flyt
+建水	vfii
+巍山	mtmm
+江孜	iabt
+绩溪	xgie
+特克斯	tdad
+宜兴	peiw
+库车	yllg
+伊宁	wvps
+会泽	wfic

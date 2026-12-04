@@ -1,0 +1,112 @@
+# Rime schema settings
+# encoding: utf-8
+
+schema:
+  schema_id: wubi86_jidian_pinyin
+  name: "混输拼音"
+  version: "0.9"
+  author:
+    - 发明人 王永民先生
+  description: |
+    五笔字形 86 极点极爽版，方案由 KyleBing 修改 - 2019年11月08日 10:26
+  dependencies:
+    - rime_ice
+
+switches:
+  - name: emoji
+    reset: 1
+    states: [ 文字, Emoji ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: extended_charset
+    states: [ 常用, 扩展 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+    reset: 0    # 默认中文标点，" -> “”，' -> ‘’
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - lua_processor@*word_creator  # Ctrl+Enter 手工造词，Esc 取消
+    - lua_processor@*shift_toggle  # Shift：无输入切换中英文，有输入不上屏不切换
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - reverse_lookup_translator
+    - table_translator
+    - lua_translator@date_translator # 时间、日期、星期
+  filters:
+    - simplifier@emoji
+    - lua_filter@*wubi_hint   # 逐字五笔码提示（拼音、五笔候选都显示）
+
+speller:
+
+translator:
+  dictionary: wubi86_jidian             # 翻译器将调取此字典文件
+  enable_charset_filter: true           # 开启字符集过滤
+  enable_completion: true               # 提前显示编码未输入完整的词条
+
+  enable_sentence: true                 # 句子输入模式
+  enable_user_dict: true                # 是否开启用户词典（用户词典记录动态字词频，用户词）
+  enable_encoder: false                 # 关闭自动造词，改由 Ctrl+Enter 手工控制
+  encode_commit_history: false          # 关闭对已上屏词自动造词
+
+  max_phrase_length: 10                 # 自动生成词的最大长度
+  user_dict: wubi86_jidian          # 用户词典名
+  db_class: tabledb                     # 用户词典类型 userdb - 二进制 / tabledb - 人类语言
+  disable_user_dict_for_patterns:       # 不需要录入用户词典的编码
+    - "^z.*$"
+
+# 输入的编码同时进行拼音反查，实现五笔与拼音的混输
+abc_segmentor:
+  extra_tags:
+    - reverse_lookup
+
+reverse_lookup:
+  dictionary: rime_ice
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+
+emoji:
+  option_name: emoji
+  opencc_config: emoji.json
+  inherit_comment: false
+
+# 逐字五笔码提示：从五笔反查码表取每个字的完整码，追加到候选注释
+wubi_hint:
+  dictionary: wubi86_jidian
+
+# 手工造词：Ctrl+Enter 开始/提交，Esc 取消
+word_creator:
+  dictionary: wubi86_jidian
+
+punctuator:
+  __include: default:/punctuator
+  full_shape:
+    __include: default:/punctuator/full_shape
+  half_shape:
+    __include: default:/punctuator/half_shape
+  symbols:
+    __include: symbols_v_upper:/symbols
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^V([0-9]|10|[A-Za-z]+)$"

@@ -1,0 +1,165 @@
+# Rime schema settings
+# encoding: utf-8
+
+schema:
+  schema_id: wubi86_jidian
+  name: "极点五笔86"
+  version: "1.0"
+  author:
+    - 创始人 王永民先生
+  description: |
+    五笔字形 86 极点极爽版，方案由 KyleBing 修改 - 2019年11月08日 10:26
+  dependencies:
+#    - pinyin_simp
+
+switches:
+#  - name: ascii_mode
+#    reset: 0
+#    states: [ 中文, 英文 ]
+  - name: zh_trad
+    reset: 0    # 初始状态为 0: 简 -> 简 1: 简 -> 繁
+    states: [ 简体, 繁体 ]
+  - name: emoji
+    reset: 1
+    states: [ 文字, Emoji ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: extended_charset
+    states: [ 常用, 扩展 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+    # 1: 默认英文标点 | 0: 默认中文标点
+    reset: 0
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - lua_processor@*word_creator  # Ctrl+Enter 手工造词，Esc 取消
+    - lua_processor@*shift_toggle  # Shift：无输入切换中英文，有输入不上屏不切换
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - reverse_lookup_translator
+    - table_translator
+    - lua_translator@date_translator # 自定义系统变量输出
+    - lua_translator@calculator # 计算器：二元运算，coco 开头，如 coco56*34 coco24/1024
+  filters:
+    - simplifier@emoji
+    - simplifier@tradition
+    - lua_filter@*wubi_hint   # 五笔码提示（拼音、五笔候选都显示）
+#    - lua_filter@single_char_first_filter # 单字优先
+#    - lua_filter@single_char_only # 纯单字
+
+
+# 自动造词功能：参阅： https://github.com/KyleBing/rime-wubi86-jidian#6-%E5%BC%80%E5%90%AF%E8%87%AA%E5%8A%A8%E9%80%A0%E8%AF%8D
+
+speller:
+  # max_code_length: 4                    # 四码上屏
+  auto_select: false                     # 四码唯一时，自动上屏
+  # auto_select_unique_candidate: true    # 无重码自动上屏
+#  auto_clear: max_length                # 空码时自动清空
+
+# translator:
+#   dictionary: wubi86_jidian             # 翻译器将调取此字典文件
+#   enable_charset_filter: true           # 开启字符集过滤
+#   enable_completion: true               # 是否显示编码未输入完整的词条
+
+#   enable_sentence: true                # 句子输入模式
+#   enable_user_dict: false               # 是否开启用户词典（用户词典记录动态字词频，用户词）
+#   enable_encoder: false                 # 自动造词
+
+#   encode_commit_history: false          # 是否对已上屏词自动成词（仅 table_translator 有效）
+#   preedit_format:                       # 上屏码自定义
+# #    - xform/.+//
+#   comment_format:                       # 提示码自定义
+#     - xform/.+//                        # 当前默认不提示编码，消除所有候选词后的提示码
+
+translator:
+  dictionary: wubi86_jidian          # 翻译器将调取此字典文件
+  enable_charset_filter: true         # 开启字符集过滤
+  enable_completion: true            # 显示编码未输入完整的词条
+
+  enable_user_dict: true             # 开启用户词典，记录动态字频和用户词频
+  enable_sentence: true              # 句子输入模式
+  enable_encoder: false             # 关闭自动造词，改由 Ctrl+Enter 手工控制
+  encode_commit_history: false       # 关闭对已上屏词自动造词
+
+  max_phrase_length: 2               # 自动生成词的最大长度
+  user_dict: wubi86_jidian       # 用户词典名
+  db_class: tabledb                  # 用户词典类型 (二进制/userdb, 人类语言/tabledb)
+  disable_user_dict_for_patterns:    # 不需要录入用户词典的编码
+    - "^z.*$"                        # 禁止拼音反查调频
+    - ^[a-y]{1,2}$                   # 禁止单码字调频
+  comment_format:                    # 提示码自定义
+    - xform/.+//                     # 当前默认不提示编码，消除所有候选词后的提示码
+
+# 简入繁出 通过 OpenCC 支持 github地址：https://github.com/BYVoid/OpenCC
+# 已集成在输入法程序中，在输入法程序目录的 opencc 目录下
+# 输入法程序中使用 OpenCC 简转繁的过程是这样：
+# 1. 先从简转繁体
+# 2. 如果配置了台湾繁体，就会将上一步生成的繁体进一步处理
+# 3. 根据这个文件：https://github.com/BYVoid/OpenCC/blob/master/data/dictionary/TWVariants.txt 把台湾与正常繁体不同的地方转成台湾版本的字，比如 “床”
+
+tradition:
+  #  opencc_config: s2t.json  # 简 -> 繁
+  opencc_config: s2hk.json  # 繁 -> 香港
+  #  opencc_config: t2s.json   # 繁 -> 简
+  #  opencc_config: t2tw.json  # 繁 -> 台湾
+  #  opencc_config: t2hk.json  # 繁 -> 香港
+  #  opencc_config: s2tw.json  # 簡 -> 臺灣標準
+  #  opencc_config: s2twp.json  # 簡 -> 臺灣片語
+  option_name: zh_trad
+
+emoji:
+  option_name: emoji
+  opencc_config: emoji.json
+  inherit_comment: false
+
+# 五笔码提示：从五笔反查码表取完整码，整词优先、无整词条目时按词组规则推导
+wubi_hint:
+  dictionary: wubi86_jidian
+
+# 手工造词：Ctrl+Enter 开始/提交，Esc 取消
+word_creator:
+  dictionary: wubi86_jidian
+
+reverse_lookup:
+  dictionary: rime_ice     # 反查使用的拼音词库
+  prefix: "z"              # 反查前缀，以它为起点
+  suffix: "'"              # 反查后缀，以它为结点
+  tips: [拼音]              # 反查时的提示信息
+
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+punctuator:
+  __include: default:/punctuator
+  full_shape:
+    __include: default:/punctuator/full_shape
+  half_shape:
+    __include: default:/punctuator/half_shape
+  symbols:
+    __include: symbols_v_upper:/symbols
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^V([0-9]|10|[A-Za-z]+)$"
+    reverse_lookup: "^z[a-z]*'?$" # 反查词条的正则
+    calculator: "^coco.*$" # 计算器

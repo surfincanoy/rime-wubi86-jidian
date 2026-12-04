@@ -1,0 +1,408 @@
+<p align="center">
+  <img src="./imgs/logo.png" width="110" alt="极点五笔 86">
+</p>
+
+<h1 align="center">极点五笔 86 · Rime 输入方案</h1>
+
+<p aligradical_pinyin.dict.yamln="center"><b>86 五笔 · 五笔拼音混输 · 雾凇拼音 · 万象模型</b></p>
+
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4B8BBE?style=for-the-badge&logo=apache&logoColor=white" alt="License"></a>
+  <img src="https://img.shields.io/badge/platform-Windows_%7C_macOS_%7C_Linux-2EA44F?style=for-the-badge&logo=linux&logoColor=white" alt="Platform">
+  <img src="https://img.shields.io/badge/五笔-86_版-F9826C?style=for-the-badge" alt="五笔 86">
+  <img src="https://img.shields.io/badge/雾凇拼音-rime--ice-8A4FBE?style=for-the-badge" alt="雾凇拼音">
+</p>
+
+本五笔86输入方案由开源项目 [rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian) 修改而来，由于本项目对上游项目改动过大，所以单独维护。
+
+补充说明：本方案包含雾凇拼音输入法 [rime-ice](https://github.com/iDvel/rime-ice)。相关配置与雾凇拼音输入法官方库一致，项目增加了对万象模型的支持，极大增强了雾凇拼音输入法的整句输入能力。另本项目中的五笔拼音混输使用雾凇拼音输入法的词库。另外：源码中不包含雾产
+
+支持多平台（Windows、macOS、Linux）
+
+## ![目录](https://img.shields.io/badge/目录-6E7781?style=for-the-badge)
+
+- [一、概述](#ch1)
+- [二、不同平台的输入法外观](#ch2)
+- [三、文件说明](#ch3)
+- [四、安装](#ch4)
+- [五、扩展词库](#ch5)
+- [六、使用说明](#ch6)
+- [七、常见自定义功能](#ch7)
+
+---
+
+<a name="ch1"></a>
+
+## ![一、概述](https://img.shields.io/badge/一、概述-4B8BBE?style=for-the-badge)
+
+Rime 是个输入法内核，在它的基础之上，又出现了涵盖 **Windows**、**macOS**、**Linux** 三个常用系统平台的输入法，对应的输入法名如上图。
+
+该输入法具有高度可定制化的特性，输入法通过读取不同的配置文件，来实现不同输入方式：**全拼**、**双拼**、**五笔**、**仓颉**，设置不同的输入习惯：**二三候选**、**回车编码上屏**、**z键拼音反查**等等。
+
+正因为如此高的可自定义性，拉高了它的使用门槛。为了让更多的五笔用户更省心地使用 Rime 输入五笔，就有了当前这个 86五笔输入方案，它的输入习惯比较接近于之前的极点五笔，码表也是使用的极点五笔的码表。
+
+> 单字的顺序严格对标原极点输入法词库：[五笔码表文件](./wubi86_jidian.dict.yaml)。比如一级简码的二位候选：
+> - `y`-`言`
+> - `h`-`目`
+> - `v`-`女`
+
+由于三个平台使用的码表配置文件是一样的，所以能够在多个平台间保持同一种输入习惯，打起字来也会比较舒服。
+
+当前主词库以极点五笔码表为基础，并导入了五笔基础词库、成语、词语、行政区划、IT、历史文化名城及个人/扩展词库。专业词条仍可按需添加到用户词库，或使用配套工具 [**词表管理**](./dict-manger/) 管理，目前支持linux和windows，本人没有macos环境，所以并未构建macos版本。
+
+---
+
+<a name="ch2"></a>
+
+## ![二、不同平台的输入法外观](https://img.shields.io/badge/二、不同平台的输入法外观-8A4FBE?style=for-the-badge)
+
+<p align="center">
+  <img width="330" alt="Screen Shot 2020-12-09 at 12 15 57" src="./imgs/input.png">
+</p>
+
+皮肤可以通过修改 `weasel.custom.yaml` 文件内的 color_scheme 实现修改，对应正文的颜色方案
+
+```yaml
+patch:
+  style:
+    color_scheme: WhiteAqua  # 匹配正文的颜色方案，对应正文的颜色方案名
+```
+
+---
+
+<a name="ch3"></a>
+
+## ![三、文件说明](https://img.shields.io/badge/三、文件说明-00A99D?style=for-the-badge)
+
+```bash
+.
+├── README.md / LICENSE                    # 说明文档 / 许可证
+├── default.custom.yaml                    # 默认方案列表、快捷键、标点及全局行为
+├── wubi86_jidian.schema.yaml              # 极点五笔 86
+├── wubi86_jidian_pinyin.schema.yaml       # 五笔与拼音混输
+├── wubi86_jidian_trad.schema.yaml         # 五笔简入繁出
+├── wubi86_jidian_trad_pinyin.schema.yaml  # 五笔与拼音混输、简入繁出
+├── wubi86_jidian.dict.yaml                # 极点五笔主词库及所导入的扩展词库
+├── numbers.schema.yaml                    # 大写数字方案
+├── rime_ice.schema.yaml                   # 雾凇拼音方案
+├── melt_eng.schema.yaml                   # 雾凇拼音使用的英文方案
+├── radical_pinyin.schema.yaml             # 部件拆字及拼音反查方案
+├── rime.lua / lua/                        # Lua 模块及 Rime 扩展功能
+├── cn_dicts/ / en_dicts/                  # 中文、英文词库
+├── opencc/ / symbols_*.yaml               # 简繁及 Emoji 配置、符号表
+├── squirrel.custom.yaml                   # 鼠须管（macOS）外观
+└── weasel.custom.yaml                     # 小狼毫（Windows）外观
+```
+
+`build/` 是部署生成文件，`sync/`、`*.userdb/` 和用户词典属于运行时数据，不是需要手动编辑的方案源文件。
+
+---
+
+<a name="ch4"></a>
+
+## ![四、安装](https://img.shields.io/badge/四、安装-2EA44F?style=for-the-badge)
+
+### 🍎 1. macOS（鼠须管）
+
+去 [官网下载](https://rime.im/download/)，按步骤安装即可
+
+1. 下载 五笔配置文件
+2. macOS 上的 鼠须管 配置文件存放目录是 `~/Library/Rime`，把下载后的`rime-wubi86-jidian`内的所有文件移到 `Rime` 目录中，
+3. 点击状态栏上的输入法图标，下拉菜单中选择 <kbd>部署</kbd> (英文是<kbd>Deploy</kbd>），或者可以直接使用快捷键 <kbd>control</kbd> + <kbd>option</kbd> + <kbd>~</kbd>
+
+> [!WARNING]
+> `Rime` 目录下的 `Build` 目录是程序生成的，不要把配置文件放在那里面，无视它即可。
+
+放的时候目录结构是这样的：
+```bash
+~/Library/
+└── Rime
+    ├── 该项目中的文件
+    ├── 该项目中的文件
+    ├── 该项目中的文件
+    ├── ...
+    ├── ...
+```
+
+> [!NOTE]
+> 对于不熟悉命令行操作的朋友， `~` 代表的是当前用户的主目录，比如我的用户名是 `kyle`, `~` 就代表 `/Users/kyle/` 这个绝对路径。
+> 需要将你下载的文件放入 `/Users/你用户名/Library/Rime` 这个目录下，了然否？
+
+### 🪟 2. Windows（小狼毫）
+
+Windows 中的配置方法：
+1. 右击状态栏中的小狼毫输入法图标，选择 <kbd>用户文件夹</kbd>
+2. 把该项目中的文件复制到里面
+3. 右击状态栏中的小狼毫输入法图标，选择 <kbd>重新部署</kbd> 即可
+
+### 🐧 3. Linux（IBus / Fcitx5）
+
+本方案可用于 Linux 上的 IBus 或 Fcitx5。先通过所用发行版的包管理器安装对应输入法框架及 Rime 引擎组件；常见组件包名为 `ibus-rime` 和 `fcitx5-rime`。然后在桌面输入法设置中启用对应框架并添加 Rime。具体安装命令因发行版而异。
+
+将项目配置文件复制到当前输入法框架对应的 Rime 用户目录：
+
+| 输入法框架 | Rime 配置目录 |
+|---|---|
+| IBus | `~/.config/ibus/rime/` |
+| Fcitx5 | `~/.local/share/fcitx5/rime/` |
+
+复制完成后，在 Rime 菜单中执行 <kbd>部署</kbd>（Deploy）；如果当前桌面环境没有部署入口，则重启对应输入法框架使配置生效。
+
+---
+
+<a name="ch5"></a>
+
+## ![五、扩展词库](https://img.shields.io/badge/五、扩展词库-E36209?style=for-the-badge)
+
+默认已添加的词库有：
+```yaml
+  - wubi86_jidian_user                # 个人私有词库
+  - wubi86_jidian_extra               # 扩展词库
+  - wubi86_jidian_extra_district      # 扩展词库 - 行政区域
+  - wubi86                            # 五笔基础词库
+  - wubi86_dict_chengyu               # 成语
+  - wubi86_dict_ciyu                  # 词语
+  - wubi86_dict_china_cultural_cities # 中国历史文化名城
+  - wubi86_dict_xzqh                  # 中国行政区划
+  - wubi86_dict_it                    # IT 词汇
+  - wubi86_dict_extra                 # 个人扩展词库
+  - wubi86_dict_work                  # 工作词汇
+  - wubi86_dict_user                  # 个人词库
+```
+
+可以通过修改 `wubi86_jidian.dict.yaml` 文件头部的 `import_tables` 来启用或停用某个词库。
+
+比如想停用 `行政区域` 这个词库，直接在其前面添加  `#` 或者直接删除该行，执行输入法的 `部署` 或 `Deploy` 操作后即可生效。
+
+### 🗺️ 行政区域
+
+`行政区域` 这个词库有 3000 多个词条，可能会导致重码变多，可以根据自己需要删减其内容，文件中已经根据省份划分地域名了。
+
+```yaml
+# 天津市
+天津市	        giym		120000
+天津市市辖区	    giya		120100
+和平区	        tgaq		120101
+河东区	        iaaq		120102
+河西区	        isaq		120103
+南开区	        fgaq		120104
+河北区	        iuaq		120105
+```
+
+---
+
+<a name="ch6"></a>
+
+## ![六、使用说明](https://img.shields.io/badge/六、使用说明-0366D6?style=for-the-badge)
+
+### 📋 当前方案与功能
+
+以下按当前 `default.custom.yaml` 和各方案配置整理；方案是否出现在菜单中，以 `schema_list` 为准。
+
+| 菜单方案 | 当前用途 |
+|---|---|
+| `wubi86_jidian`（默认） | 极点五笔 86；支持用户词频、整句输入、候选五笔码提示、Emoji、简转香港繁体及手工造词 |
+| `numbers` | 大写数字及中文数字，可输入金额、年月日等常用单位 |
+| `wubi86_jidian_pinyin` | 五笔与拼音混输，并显示候选五笔编码 |
+| `wubi86_jidian_trad` | 五笔简入繁出，默认使用 OpenCC 香港繁体转换 |
+| `wubi86_jidian_trad_pinyin` | 五笔与拼音混输、简入繁出 |
+| `rime_ice` | 雾凇拼音；含中英混输、Emoji、简繁切换、部件拆字、以词定字、日期/农历、数字大写、Unicode、UUID 和计算器等扩展 |
+
+`radical_pinyin.schema.yaml` 等方案文件也在目录中，但不在当前默认菜单列表内；它们不等于已启用的独立菜单方案。五笔方案使用的反查拼音词库当前指向 `rime_ice`。
+
+与本文旧版说明相比，当前配置需要特别注意：
+
+- 候选翻页的 `[` / `]`、`-` / `=` 和 `Tab` / `Shift+Tab` 均已配置；旧文所说默认关闭 `-` / `=` 已不适用。
+- 五笔方案的符号识别前缀是大写 `V`；雾凇拼音使用小写 `v`。旧 wiki 中 `/fh` 的说明不代表当前五笔方案的默认触发方式。
+- 五笔码提示过滤器当前已启用；手工造词也已启用。自动造词（自动编码及上屏历史造词）仍关闭，不要与手工造词混为一谈。
+- 默认方案列表包含雾凇拼音；快捷键 `Ctrl+Shift+1` 可切换到五笔拼音混输，`Ctrl+Shift+2` 可切换到雾凇拼音。
+- 全局配置还包括 `Ctrl+Delete` 删除或降权当前候选、`Enter` 上屏当前编码（不切英文）、`Esc` 清空输入、`Shift` 无输入时切换中英文（输入中不响应）、`Caps Lock` 切换英文，以及输入时的 Emacs 风格 `Ctrl+P/N/B/F` 等编辑键。
+
+### ⚙️ 1. 选项菜单
+
+在输入状态时，<kbd>control</kbd> + <kbd>0</kbd> 弹出菜单
+
+### 📑 2. 菜单内容
+
+弹出的菜单中，处于第一位的是当前使用的输入法方案，其后跟着是该方案中的输入法菜单，有【半角 - 全角】【简 - 繁】等常见功能菜单，再后面是其它可选的输入法方案，对应 [`default.custom.yaml`](default.custom.yaml) 中 `schema_list` 字段内容
+
+### 🔀 3. 五笔拼音混输
+
+在 [default.custom.yaml](default.custom.yaml) 文件中罗列着可选的方案，已经注明具体方案的作用，如果你想五笔拼音混输，可以将混输方案移至最上面。
+
+<p align="center">
+  <img width="572" alt="Screenshot 2022-11-24 at 09 00 17" src="./imgs/jiegou.png">
+</p>
+
+### 🔢 4. 默认二三候选
+
+默认的二三候选是 <kbd>;</kbd> <kbd>'</kbd> 两个键
+
+### 📄 5. 候选翻页
+
+方向 <kbd>上</kbd><kbd>下</kbd>、<kbd>[</kbd> <kbd>]</kbd>
+
+也可使用 <kbd>-</kbd> / <kbd>=</kbd> 或 <kbd>Shift</kbd>+<kbd>Tab</kbd> / <kbd>Tab</kbd> 翻页。
+
+### 🔎 6. 纯五笔时临时拼音输入
+
+在忘了某字的五笔编码时，输入 <kbd>z</kbd> 加拼音进行反查；需要时可在末尾加 <kbd>'</kbd> 作为拼音分隔符。混输方案可直接在五笔输入中使用拼音。
+
+### 🔄 7. 支持 简入繁出
+
+是以切换输入方案的形式实现的，使用时，调出菜单，选择 `简入繁出` 方案即可
+
+当前简入繁出方案默认使用 OpenCC `s2hk.json`，即简体输入、香港繁体输出。主五笔方案还可通过方案开关切换简体/繁体。其他转换目标需自行修改对应 schema 的 `tradition.opencc_config`；具体见 [wubi86_jidian_trad.schema.yaml](./wubi86_jidian_trad.schema.yaml)。
+
+> [!TIP]
+> 以不切换文字的形式使用只是暂时转繁，换个程序就会恢复简体了。如果你想一直使用简入繁出就选择 「简入繁出」这个方案
+
+### 📅 8. 系统 `时间`、`日期` 和 `星期`
+
+在五笔方案中输入以下触发词，选择候选上屏：
+- `date`：日期，包括 `YYYY-MM-DD`、`YYYY/MM/DD`、`YYYY.MM.DD`、中文日期等格式
+- `time`：时间，包括 `HH:MM`、`HH:MM:SS`
+- `week`：星期（中文、英文及周数）
+- `datetime`：日期和时间
+- `month`：当前月份（中文、英文及缩写）
+
+雾凇拼音方案使用自己的触发词：`rq` 日期、`sj` 时间、`xq` 星期、`dt` 日期时间、`ts` 时间戳、`rqzh` 中文日期、`rqen` 英文日期、`nl` 农历；输入 `N` 加 `YYYYMMDD` 可查询指定公历日期对应的农历。
+
+五笔方案另有简单计算器：输入 `coco` 加数字和 `+`、`-`、`*`、`/` 运算符，例如 `coco56*34`。
+
+### 🔟 9. 支持大写数字输入：壹贰叁肆伍陆
+
+本库中包含一个可以输入大写数字的方案，名叫 `大写数字`，呼出菜单选择该方案即可。
+
+在这个模式下：具体可以看源文件 [`numbers.schema.yaml`](./numbers.schema.yaml)
+
+| 键（默认） | 对应值 | 键（按住 <kbd>Shift</kbd>） | 对应值 |
+|---|---|---|---|
+| 1234567890 | 壹贰叁肆伍陆柒捌玖零 | 1234567890 | 一二三四五六七八九〇 |
+| wqbsjfd. | 万仟佰拾角分第点 | wqbsjfd. | 万千百十角分点 |
+| z | 整之 | z | 整之 |
+| y | 元月亿 | y | 元月亿 |
+
+### ✨ 10. 特殊字符快捷输入
+
+当前五笔方案已配置大写 <kbd>V</kbd> 符号模式，雾凇拼音方案配置小写 <kbd>v</kbd> 符号模式；输入前缀和编码后从候选中选择。符号表分别来自 `symbols_v_upper.yaml` 和 `symbols_v.yaml`。具体编码以这两个符号表及对应方案的 `recognizer.patterns.punct` 配置为准。
+
+<p align="center">
+  <img width="300" src="./imgs/special.png"/>
+</p>
+
+---
+
+<a name="ch7"></a>
+
+## ![七、常见自定义功能](https://img.shields.io/badge/七、常见自定义功能-CB2431?style=for-the-badge)
+
+### 🔢 1. 候选个数
+
+默认是5，可以自定义候选面板中的候选词的个数，编辑  `default.custom.yaml` 中以下这段，修改成你想要的个数即可，最多支持10个
+```yaml
+  menu:
+      page_size: 5      # 候选词数量，最多支持 10 个
+```
+
+### ⌨️ 2. 回车、Shift 与 Esc 的功能
+
+当前配置下，这三个键的行为如下：
+
+| 按键 | 输入中（正在打码） | 无输入时 |
+|---|---|---|
+| <kbd>Enter</kbd> | 上屏当前编码（原始字母），保持中文 | 换行（交给程序处理） |
+| <kbd>Shift</kbd> | 切换中英文 | |
+| <kbd>Esc</kbd> | 清空当前输入（清码） | |
+
+- **Enter 上屏编码**：由 `default.custom.yaml` 的 `editor.bindings` 中 `Return: commit_raw_input` 实现，只把已输入的编码字母上屏，不切换英文。
+- **Shift 切换中英文**：`ascii_composer.switch_key` 里左右 Shift 设为 `noop`，再由 `lua_processor@*shift_toggle`（`lua/shift_toggle.lua`）接管：无输入时切换中英文，输入中不响应。
+- **Esc 清码**：回车不再承担清码，改为用 Esc 清空当前输入。
+
+相关配置片段（`default.custom.yaml`）：
+
+```yaml
+  editor:
+    bindings:
+      Return: commit_raw_input      # 回车 = 上屏编码字母，不切英文
+
+  ascii_composer:
+    switch_key:
+      Shift_L: noop
+      Shift_R: noop
+```
+
+> [!TIP]
+> 若想恢复「回车清码」，删除 `editor.bindings` 中的 `Return: commit_raw_input`，并在 `key_binder` 中加回 `- { when: composing, accept: Return, send: Escape }`。
+
+### 🧹 3. 空码时自动清码
+
+默认配置是不会自动清的，想要自动清码，修改文件  `wubi86_jidian.schema.yaml` 中 `speller` 这一栏，将前面的 `#` 号删除即可，如下
+```yaml
+  auto_clear: max_length                # 空码时自动清空
+```
+
+### 💡 4. 五笔编码提示
+
+五笔主方案及混输方案当前默认显示候选五笔码。主五笔方案由 `engine.filters` 中的 `lua_filter@*wubi_hint` 提供，整词优先使用码表中的词组编码；没有整词编码时按五笔词组规则推导。要关闭时，从对应方案 `engine.filters` 中移除或注释该过滤器。
+
+例如，候选“人民”显示为 `人民 (wwna)`。
+
+```yaml
+engine:
+  filters:
+    # 注释这一项可关闭五笔码提示
+    # - lua_filter@*wubi_hint
+```
+
+### ✍️ 5. 手工造词
+
+一种方式是，手动往词库中添加词组，并重新部署
+
+> [!WARNING]
+> 这个操作要注意的是词组与编码之间的符号是`tab`，写错了这个词是不会被识别的
+
+也可以使用当前方案内置的手工造词：按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 开始，逐字输入并上屏词语，再按一次 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 保存到用户词典或者按 <kbd>Esc</kbd> 取消。词条编码按五笔 86 规则生成。自动造词仍关闭。
+
+例如，手工造词“委托人”显示为 `委托人 *(trww)`；`*` 表示该词来自用户词典。
+
+<p align="center">
+  <img width="463" alt="auto-create-words" src="./imgs/zaoci.png">
+</p>
+
+还可以使用配套工具管理词库：
+
+<p align="center">
+  <img width="1362" alt="Screenshot 2022-12-16 at 21 28 54" src="./imgs/dict_manager.png">
+</p>
+
+### 🤖 6. 自动造词与手工造词的区别
+
+> [!WARNING]
+> **不要同时开启自动造词和手工造词。** 默认启用手工造词（`lua_processor@*word_creator`），自动造词关闭。若要改用自动造词，启用 `enable_encoder` 的同时，需在 `engine.processors` 中注释掉 `lua_processor@*word_creator`。
+
+默认配置使用上文介绍的手工造词，自动造词关闭。若自行启用 Rime 自动编码，需要修改 `wubi86_jidian.schema.yaml` 中的配置：
+
+> [!NOTE]
+> 启用 `auto_select` 会影响候选自动上屏行为。
+
+```bash
+speller:
+  # max_code_length: 4
+  auto_select: false
+
+translator:
+  enable_user_dict: true
+  enable_encoder: true
+```
+
+`enable_encoder: true` 会启用自动造词；它不同于默认已启用的 `Ctrl+Enter` 手工造词。修改后请重新部署。
+
+### 🔤 7. 单字派
+
+如果你是单字派，只打单字，可以修改 `wubi86_jidian.schema.yaml` 这个文件，找到以下位置，根据需要去除对应行前面的 `#`，重新部署即可生效
+```yaml
+  filters:
+#   - lua_filter@single_char_first_filter # 单字优先
+#    - lua_filter@single_char_only # 纯单字
+```
