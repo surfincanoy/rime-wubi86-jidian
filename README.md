@@ -4,7 +4,7 @@
 
 <h1 align="center">极点五笔 86 · Rime 输入方案</h1>
 
-<p aligradical_pinyin.dict.yamln="center"><b>86 五笔 · 五笔拼音混输 · 雾凇拼音 · 万象模型</b></p>
+<h3 align="center">86 五笔 · 五笔拼音混输 · 雾凇拼音 · 万象模型</h3>
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4B8BBE?style=for-the-badge&logo=apache&logoColor=white" alt="License"></a>
