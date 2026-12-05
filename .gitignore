@@ -10,6 +10,8 @@ installation.yaml
 user.yaml
 *.userdb/
 user.txt
+wubi86_jidian.txt
+*.userdb.txt
 
 # 同步快照
 sync/
