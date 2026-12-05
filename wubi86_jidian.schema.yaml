@@ -34,13 +34,13 @@ switches:
 engine:
   processors:
     - ascii_composer
+    - selector  # 提前：候选出现时数字键优先选候选（含 V/v 符号）
     - recognizer
     - key_binder
     - lua_processor@*word_creator  # Ctrl+Enter 手工造词，Esc 取消
     - lua_processor@*shift_toggle  # Shift：无输入切换中英文，有输入不上屏不切换
     - speller
     - punctuator
-    - selector
     - navigator
     - express_editor
   segmentors:
@@ -160,6 +160,6 @@ key_binder:
 recognizer:
   import_preset: default
   patterns:
-    punct: "^V([0-9]|10|[A-Za-z]+)$"
+    punct: "^V[A-Za-z]+$"
     reverse_lookup: "^z[a-z]*'?$" # 反查词条的正则
     calculator: "^coco.*$" # 计算器
