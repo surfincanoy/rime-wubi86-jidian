@@ -1,6 +1,7 @@
 -- 五笔码提示
 -- 给混输方案的候选（无论来自五笔码表还是拼音反查）追加五笔编码注释。
 -- 优先用反查码表里登记的整词码；词库没有整词条目时，按五笔词组规则推导组合码。
+-- 标记含义：* 用户词典自造词；△ 词库外组合（如整句输入临时拼出的词）。
 
 local M = {}
 local DEFAULT_DICTIONARY = 'wubi86_jidian'
@@ -70,6 +71,7 @@ function M.func(input, env)
         local genuine = cand:get_genuine()
         local text = genuine.text
         local codes = {}
+        local is_composed = false
 
         -- 先查码表里登记的整词码（如 时间 -> jfuj）
         local phrase_code = full_code(db:lookup(text))
@@ -87,8 +89,9 @@ function M.func(input, env)
                 if code then table.insert(per_char, code) end
             end
             if #per_char == #chars and #per_char > 1 then
-                -- 词库没有整词条目，按词组规则推导组合码
+                -- 词库没有整词条目，按词组规则推导组合码（如整句输入产生的临时组合）
                 table.insert(codes, derive_phrase_code(per_char))
+                is_composed = true
             else
                 -- 单字，或含有查不到编码的字符：回退为逐字全码
                 codes = per_char
@@ -96,7 +99,11 @@ function M.func(input, env)
         end
 
         local parts = {}
-        if is_user_word then table.insert(parts, '*') end
+        if is_user_word then
+            table.insert(parts, '*')          -- 用户词典里的自造词
+        elseif is_composed then
+            table.insert(parts, '△')          -- 词库外按词组规则组合出来的候选
+        end
         if #codes > 0 then
             table.insert(parts, '(' .. table.concat(codes, ' ') .. ')')
         end

@@ -1,6 +1,7 @@
 -- 手工造词（Ctrl+Enter 开始 / 提交，Esc 取消）
 -- 按 Ctrl+Enter 进入造词模式，之后正常逐字上屏；再按 Ctrl+Enter 把攒下的文字
 -- 按五笔 86 词组规则编码写入用户词库。造词期间按 Esc 取消，不写入。
+-- Ctrl+Shift+Enter：有候选时直接上屏当前候选并造词；无候选时把最后一次上屏的整段文本补记为词条。
 -- 编码规则与 wubi_hint.lua 保持一致。
 
 local M = {}
@@ -141,12 +142,15 @@ function M.init(env)
     env.mem = Memory(env.engine, env.engine.schema)
     env.active = false
     env.word_list = {}
+    env.last_commit = ''
 
     env.commit_notifier = env.engine.context.commit_notifier:connect(
         function(ctx)
-            if not env.active then return end
             local text = ctx:get_commit_text()
-            if text and #text > 0 then
+            if not text or #text == 0 then return end
+            -- 无论是否处于造词模式，都记住最后一次上屏的文本，供 Ctrl+Shift+Enter 补记
+            env.last_commit = text
+            if env.active then
                 table.insert(env.word_list, text)
             end
         end
@@ -164,9 +168,8 @@ local function reset(env)
     env.word_list = {}
 end
 
-local function submit(env)
-    local text = table.concat(env.word_list)
-    reset(env)
+-- 把一段文本按五笔 86 词组规则写入用户词库（手工造词与事后补记共用）
+local function commit_word(env, text)
     if #text == 0 or not env.lookup_db then return end
 
     local code = code_for_text(text, env.lookup_db)
@@ -191,6 +194,12 @@ local function submit(env)
     log.info('[word_creator] 已造词「' .. text .. '」-> ' .. code .. '（已落盘）')
 end
 
+local function submit(env)
+    local text = table.concat(env.word_list)
+    reset(env)
+    commit_word(env, text)
+end
+
 function M.func(key, env)
     if key:release() then return 2 end
     local repr = key:repr()
@@ -202,6 +211,26 @@ function M.func(key, env)
             env.active = true
             env.word_list = {}
         end
+        return 1
+    end
+
+    -- Ctrl+Shift+Enter：有候选时把当前高亮的候选直接上屏并造词（一步完成）；
+    -- 没有候选时，把最后一次上屏的整段文本补记为词条。
+    if repr:find('Return', 1, true) and repr:find('Control', 1, true)
+       and repr:find('Shift', 1, true) then
+        -- 本组合含 Shift，但不应触发 shift_toggle 的中英文切换：
+        -- 本处理器在前面吞掉了按键，shift_toggle 看不到这次组合，需显式告知
+        _G.rime_shift_consumed = true
+        local context = env.engine.context
+        local cand = context:get_selected_candidate()
+        if cand then
+            local text = cand.text
+            context:confirm_current_selection()   -- 上屏当前候选
+            commit_word(env, text)                -- 再把同一段文字入库
+        else
+            commit_word(env, env.last_commit or '')
+        end
+        env.last_commit = ''
         return 1
     end
 

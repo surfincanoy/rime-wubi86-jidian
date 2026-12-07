@@ -33,7 +33,7 @@ engine:
     - selector  # 提前：候选出现时数字键优先选候选（含 V/v 符号）
     - recognizer
     - key_binder
-    - lua_processor@*word_creator  # Ctrl+Enter 手工造词，Esc 取消
+    - lua_processor@*word_creator  # Ctrl+Enter 手工造词（Esc 取消）；Ctrl+Shift+Enter 上屏当前候选并造词
     - lua_processor@*shift_toggle  # Shift：无输入切换中英文，有输入不上屏不切换
     - speller
     - punctuator

@@ -20,7 +20,11 @@ function shift_toggle.func(key, env)
         -- Shift 释放：若按下后没有组合其他键，视为"单独按 Shift"
         if (keycode == SHIFT_L or keycode == SHIFT_R) and env.shift_pending then
             env.shift_pending = false
-            if not context:is_composing() then
+            -- 组合键若被前面的处理器（如 word_creator）吞掉，这里收不到它，
+            -- 用标记避免误判为"单独按 Shift"
+            local consumed = _G.rime_shift_consumed
+            _G.rime_shift_consumed = nil
+            if not consumed and not context:is_composing() then
                 context:set_option("ascii_mode", not context:get_option("ascii_mode"))
             end
         end
