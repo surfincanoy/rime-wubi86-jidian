@@ -9,20 +9,20 @@
 patch:
   # 菜单中可选的方案列表，可根据喜好自行调整顺序，第一位为默认方案
   schema_list:
+    - schema: wubi86_jidian_pinyin      # 五笔拼音混输
+    - schema: rime_ice                  # 雾凇拼音
     - schema: wubi86_jidian             # 五笔
     - schema: numbers                   # 大写数字
-    - schema: wubi86_jidian_pinyin      # 五笔拼音混输
     - schema: wubi86_jidian_trad        # 五笔 - 简入繁出
     - schema: wubi86_jidian_trad_pinyin # 五笔拼音混输 - 简入繁出
-    - schema: rime_ice                  # 雾凇拼音
+
 
   # Menu
   menu:
-    page_size: 5                    # 候选词数量，最多支持 10 个
+    page_size: 8                    # 候选词数量，最多支持 10 个
   switcher:
     hotkeys:        # 弹出菜单的快捷键
       - "Control+0"
-      - "Shift+Control+0"
     abbreviate_options: true
     caption: "【 输入法设置 】"
     option_list_separator: "｜"
@@ -46,7 +46,7 @@ patch:
   ascii_composer:
     good_old_caps_lock: true       # true: 在保持 cap 键原有的特征， false: 点击不会切换大小写
     switch_key:
-      Caps_Lock: commit_code        # 如果想用 cap 键切换中英文输入，就修改为上面三种的任一一种，否则用 noop
+      Caps_Lock: noop               # 不再上屏编码、不切换中英文，仅保留系统大小写切换
       Shift_L: noop                 # 不再上屏、不切英文（上屏编码改用 Enter）
       Shift_R: noop
       Control_L: noop

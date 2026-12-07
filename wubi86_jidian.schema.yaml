@@ -97,7 +97,7 @@ translator:
   encode_commit_history: false       # 关闭对已上屏词自动造词
 
   max_phrase_length: 2               # 自动生成词的最大长度
-  user_dict: wubi86_jidian       # 用户词典名
+  user_dict: user       # 用户词典名
   db_class: tabledb                  # 用户词典类型 (二进制/userdb, 人类语言/tabledb)
   disable_user_dict_for_patterns:    # 不需要录入用户词典的编码
     - "^z.*$"                        # 禁止拼音反查调频
