@@ -92,7 +92,7 @@ translator:
   enable_completion: true            # 显示编码未输入完整的词条
 
   enable_user_dict: true             # 开启用户词典，记录动态字频和用户词频
-  enable_sentence: true              # 句子输入模式
+  # enable_sentence: true              # 句子输入模式（纯五笔编码定长，整句无实际效果，故关闭）
   enable_encoder: false             # 关闭自动造词，改由 Ctrl+Enter 手工控制
   encode_commit_history: false       # 关闭对已上屏词自动造词
 

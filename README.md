@@ -203,12 +203,12 @@ Windows 中的配置方法：
 
 | 菜单方案 | 当前用途 |
 |---|---|
-| `wubi86_jidian`（默认） | 极点五笔 86；支持用户词频、整句输入、候选五笔码提示、Emoji、简转香港繁体及手工造词 |
+| `wubi86_jidian_pinyin`（默认） | 五笔与拼音混输，并显示候选五笔编码，整句输入，手工造词，自动调整词频 |
+| `rime_ice` | 雾凇拼音；含中英混输、Emoji、简繁切换、部件拆字、以词定字、日期/农历、数字大写、Unicode、UUID 和计算器等扩展 |
+| `wubi86_jidian` | 极点五笔 86；支持用户词频、候选五笔码提示、Emoji、简转香港繁体及手工造词 |
 | `numbers` | 大写数字及中文数字，可输入金额、年月日等常用单位 |
-| `wubi86_jidian_pinyin` | 五笔与拼音混输，并显示候选五笔编码 |
 | `wubi86_jidian_trad` | 五笔简入繁出，默认使用 OpenCC 香港繁体转换 |
 | `wubi86_jidian_trad_pinyin` | 五笔与拼音混输、简入繁出 |
-| `rime_ice` | 雾凇拼音；含中英混输、Emoji、简繁切换、部件拆字、以词定字、日期/农历、数字大写、Unicode、UUID 和计算器等扩展 |
 
 `radical_pinyin.schema.yaml` 等方案文件也在目录中，但不在当前默认菜单列表内；它们不等于已启用的独立菜单方案。五笔方案使用的反查拼音词库当前指向 `rime_ice`。
 
@@ -217,8 +217,8 @@ Windows 中的配置方法：
 - 候选翻页的 `[` / `]`、`-` / `=` 和 `Tab` / `Shift+Tab` 均已配置；旧文所说默认关闭 `-` / `=` 已不适用。
 - 五笔方案的符号识别前缀是大写 `V`；雾凇拼音使用小写 `v`。旧 wiki 中 `/fh` 的说明不代表当前五笔方案的默认触发方式。
 - 五笔码提示过滤器当前已启用；手工造词也已启用。自动造词（自动编码及上屏历史造词）仍关闭，不要与手工造词混为一谈。
-- 默认方案列表包含雾凇拼音；快捷键 `Ctrl+Shift+1` 可切换到五笔拼音混输，`Ctrl+Shift+2` 可切换到雾凇拼音。
-- 全局配置还包括 `Ctrl+Delete` 删除或降权当前候选、`Enter` 上屏当前编码（不切英文）、`Esc` 清空输入、`Shift` 无输入时切换中英文（输入中不响应）、`Caps Lock` 切换英文，以及输入时的 Emacs 风格 `Ctrl+P/N/B/F` 等编辑键。
+- 默认方案为五笔拼音混输（`schema_list` 第一位）；快捷键 `Ctrl+Shift+1` 切到五笔拼音混输，`Ctrl+Shift+2` 切到雾凇拼音。
+- 全局配置还包括 `Ctrl+Delete` 删除或降权当前候选、`Enter` 上屏当前编码（不切英文）、`Esc` 清空输入、`Shift` 无输入时切换中英文（输入中不响应）、`Caps Lock` 仅保留系统大小写锁定（不切换中英文），以及输入时的 Emacs 风格 `Ctrl+P/N/B/F` 等编辑键。
 
 ### ⚙️ 1. 选项菜单
 
@@ -230,7 +230,16 @@ Windows 中的配置方法：
 
 ### 🔀 3. 五笔拼音混输
 
-在 [default.custom.yaml](default.custom.yaml) 文件中罗列着可选的方案，已经注明具体方案的作用，如果你想五笔拼音混输，可以将混输方案移至最上面。
+五笔拼音混输已经排在 [default.custom.yaml](default.custom.yaml) 的 `schema_list` 第一位，是默认方案。若想让其他方案成为默认，把对应行移到列表最上面即可；`Ctrl+Shift+1` / `Ctrl+Shift+2` 可随时在混输与雾凇拼音之间切换。
+
+**关闭整句输入**：混输方案可用五笔打整句候选（输入过程中可选词修正错误，用不用自己考量）。如果只想逐词上屏、不要整句，编辑 `wubi86_jidian_pinyin.schema.yaml`（简入繁出版为 `wubi86_jidian_trad_pinyin.schema.yaml`）的 `translator` 段，把该开关改为 `false`：
+
+```yaml
+translator:
+  enable_sentence: false   # 关闭整句输入，只出词条候选
+```
+
+修改后重新部署。纯五笔方案（`wubi86_jidian`、`wubi86_jidian_trad`）编码定长，本就不使用该开关，配置中已注释。
 
 <p align="center">
   <img width="572" alt="Screenshot 2022-11-24 at 09 00 17" src="./imgs/jiegou.png">
@@ -335,8 +344,8 @@ Windows 中的配置方法：
 
 | 按键 | 输入中（正在打码） | 无输入时 |
 |---|---|---|
-| <kbd>Enter</kbd> | 上屏当前编码（原始字母），保持中文 | 换行（交给程序处理） |
-| <kbd>Shift</kbd> | 切换中英文 | |
+| <kbd>Enter</kbd> | 上屏当前编码（原始字母） | 换行 |
+| <kbd>Shift</kbd> |  | 切换中英文 |
 | <kbd>Esc</kbd> | 清空当前输入（清码） | |
 
 - **Enter 上屏编码**：由 `default.custom.yaml` 的 `editor.bindings` 中 `Return: commit_raw_input` 实现，只把已输入的编码字母上屏，不切换英文。
@@ -397,7 +406,7 @@ engine:
 **③ Ctrl + Shift + Enter 一键造词**
 
 - **有候选时**：把当前高亮的候选直接上屏，同时写入用户词典；词库中已有的词只上屏，不重复写入。
-- **无候选时**：把最后一次上屏的整段文本（包括整句输入拼出的多个字）补记为词条，适合打完之后才想起要记下来的场景。
+- **无候选时**：把最后一次上屏的文本补记为词条——整句输入时是整段文字，逐字输入时只含最后一次上屏的字词，适合打完之后才想起要记下来的场景。
 
 > 自动造词（`enable_encoder`）仍保持关闭，避免把偶然出现的字串收进词库。
 
@@ -406,7 +415,7 @@ engine:
 | 标记 | 含义 | 示例 |
 | --- | --- | --- |
 | `*` | 该词来自用户词典 | `委托人 *(trww)` |
-| `△` | 词库中没有整词条目，由词组规则临时组合（如整句输入拼出的词） | `祖国河山 △(pyim)` |
+| `△` | 词条未在词库中，如整句输入拼出的词，加标记便于手工造词 | `祖国河山 △(pyim)` |
 
 <p align="center">
   <img width="463" alt="auto-create-words" src="./imgs/zaoci.png">
@@ -448,3 +457,4 @@ translator:
 #   - lua_filter@single_char_first_filter # 单字优先
 #    - lua_filter@single_char_only # 纯单字
 ```
+
