@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/platform-Windows_%7C_macOS_%7C_Linux-2EA44F?style=for-the-badge&logo=linux&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/五笔-86_版-F9826C?style=for-the-badge" alt="五笔 86">
   <img src="https://img.shields.io/badge/雾凇拼音-rime--ice-8A4FBE?style=for-the-badge" alt="雾凇拼音">
-</p>
+</p>是经济
 
 本五笔86输入方案由开源项目 [rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian) 修改而来，由于本项目对上游项目改动过大，所以单独维护。
 
@@ -218,7 +218,7 @@ Windows 中的配置方法：
 - 五笔方案的符号识别前缀是大写 `V`；雾凇拼音使用小写 `v`。旧 wiki 中 `/fh` 的说明不代表当前五笔方案的默认触发方式。
 - 五笔码提示过滤器当前已启用；手工造词也已启用。自动造词（自动编码及上屏历史造词）仍关闭，不要与手工造词混为一谈。
 - 默认方案为五笔拼音混输（`schema_list` 第一位）；快捷键 `Ctrl+Shift+1` 切到五笔拼音混输，`Ctrl+Shift+2` 切到雾凇拼音。
-- 全局配置还包括 `Ctrl+Delete` 删除或降权当前候选、`Enter` 上屏当前编码（不切英文）、`Esc` 清空输入、`Shift` 无输入时切换中英文（输入中不响应）、`Caps Lock` 仅保留系统大小写锁定（不切换中英文），以及输入时的 Emacs 风格 `Ctrl+P/N/B/F` 等编辑键。
+- 全局配置还包括 `Ctrl+Delete` 删除或降权当前候选、`Enter` 上屏当前编码（不切英文）、`Esc` 清空输入、`Shift` 无输入时切换中英文（输入中不响应）、`Caps Lock` 仅保留系统大小写锁定（不切换中英文）。Emacs 风格编辑键（`Ctrl+P/N/B/F` 等）默认关闭，避免与浏览器、编辑器的快捷键冲突。
 
 ### ⚙️ 1. 选项菜单
 
@@ -457,4 +457,32 @@ translator:
 #   - lua_filter@single_char_first_filter # 单字优先
 #    - lua_filter@single_char_only # 纯单字
 ```
+
+### ⌨️ 8. 常用快捷键一览
+
+| 按键 | 功能 | 说明 |
+|---|---|---|
+| <kbd>1</kbd>–<kbd>5</kbd> | 选择对应候选 | 每页 5 个，可在 `menu/page_size` 调整 |
+| <kbd>空格</kbd> | 上屏首选候选 | |
+| <kbd>;</kbd> / <kbd>'</kbd> | 选择第 2 / 第 3 候选 | 候选出现时生效 |
+| <kbd>[</kbd> / <kbd>]</kbd> | 上 / 下翻页 | |
+| <kbd>-</kbd> / <kbd>=</kbd> | 上 / 下翻页 | |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | 下 / 上翻页 | |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | 上下选择候选 | |
+| <kbd>Enter</kbd> | 上屏当前编码（原始字母） | 不切换英文 |
+| <kbd>Esc</kbd> | 清空当前输入 / 取消造词 | |
+| <kbd>Ctrl</kbd>+<kbd>Delete</kbd> | 删除或降权当前候选 | 自造词从用户词典删除，词库词降权 |
+| <kbd>Ctrl</kbd>+<kbd>0</kbd> | 打开方案与选项菜单 | |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> | 切换到五笔拼音混输 | |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> | 切换到雾凇拼音 | |
+| <kbd>Shift</kbd> | 切换中英文 | 仅在无输入时生效，输入中不响应 |
+| <kbd>Caps Lock</kbd> | 系统大小写锁定 | 不切换中英文 |
+| <kbd>V</kbd> + 分类码 | 输入符号（五笔方案） | 如 `Vsx` |
+| <kbd>v</kbd> + 分类码 | 输入符号（雾凇拼音） | 如 `vsx` |
+| `Vhelp` / `vhelp` | 符号分类目录 | 五笔 / 雾凇 |
+| <kbd>z</kbd> + 拼音 | 五笔拼音反查 | 可用 `'` 作音节分隔 |
+| `coco` + 算式 | 计算器 | 如 `coco56*34` |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | 开始 / 提交手工造词 | 中途按 <kbd>Esc</kbd> 取消 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> | 上屏当前候选并造词 | 无候选时补记最后一次上屏的文本 |
+| <kbd>Ctrl</kbd>+<kbd>P</kbd> 等 | Emacs 风格编辑键 | **默认关闭**，避免与浏览器、编辑器的快捷键冲突；启用方法见 `default.custom.yaml` 注释 |
 
