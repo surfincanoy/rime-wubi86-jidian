@@ -43,8 +43,9 @@ engine:
   processors:
     - lua_processor@*select_character  # 以词定字
     - ascii_composer
-    - selector  # 提前：候选出现时数字键优先选候选（含 V/v 符号）
-    - recognizer
+    - lua_processor@*numpad  # 小键盘数字在 R 金额大写模式下推入输入流
+    - recognizer  # 必须早于 selector：R123 等数字转换需先接受数字，否则会被当作选候选
+    - selector
     - key_binder
     - lua_processor@*shift_toggle  # Shift：无输入切换中英文，有输入不上屏不切换
     - speller
