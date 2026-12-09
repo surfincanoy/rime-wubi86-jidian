@@ -232,7 +232,7 @@ Windows 中的配置方法：
 
 五笔拼音混输已经排在 [default.custom.yaml](default.custom.yaml) 的 `schema_list` 第一位，是默认方案。若想让其他方案成为默认，把对应行移到列表最上面即可；`Ctrl+Shift+1` / `Ctrl+Shift+2` 可随时在混输与雾凇拼音之间切换。
 
-**关闭整句输入**：混输方案可用五笔打整句候选（输入过程中可选词修正错误，用不用自己考量）。如果只想逐词上屏、不要整句，编辑 `wubi86_jidian_pinyin.schema.yaml`（简入繁出版为 `wubi86_jidian_trad_pinyin.schema.yaml`）的 `translator` 段，把该开关改为 `false`：
+**关闭整句输入**：混输方案可用五笔打整句候选（输入完毕可选词修正错误，用不用自己考量）。如果只想逐词上屏、不要整句，编辑 `wubi86_jidian_pinyin.schema.yaml`（简入繁出版为 `wubi86_jidian_trad_pinyin.schema.yaml`）的 `translator` 段，把该开关改为 `false`：
 
 ```yaml
 translator:
@@ -480,7 +480,7 @@ translator:
 | <kbd>V</kbd> + 分类码 | 输入符号（五笔方案） | 如 `Vsx` |
 | <kbd>v</kbd> + 分类码 | 输入符号（雾凇拼音） | 如 `vsx` |
 | `Vhelp` / `vhelp` | 符号分类目录 | 五笔 / 雾凇 |
-| <kbd>z</kbd> + 拼音 | 五笔拼音反查 | 可用 `'` 作音节分隔 |
+| <kbd>z</kbd> + 拼音 | 纯五笔拼音反查 | 可用 `'` 作音节分隔 |
 | `coco` + 算式 | 计算器 | 如 `coco56*34` |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | 开始 / 提交手工造词 | 中途按 <kbd>Esc</kbd> 取消 |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> | 上屏当前候选并造词 | 无候选时补记最后一次上屏的文本 |

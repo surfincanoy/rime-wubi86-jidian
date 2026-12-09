@@ -73,6 +73,19 @@ patch:
       - { when: has_menu, accept: Shift+Tab, send: Page_Up }
       - { when: has_menu, accept: Tab, send: Page_Down }
 
+      # 小键盘数字映射到主键盘，使 R1234.56 金额大写可用小键盘输入
+      - { when: composing, accept: KP_0, send: 0 }
+      - { when: composing, accept: KP_1, send: 1 }
+      - { when: composing, accept: KP_2, send: 2 }
+      - { when: composing, accept: KP_3, send: 3 }
+      - { when: composing, accept: KP_4, send: 4 }
+      - { when: composing, accept: KP_5, send: 5 }
+      - { when: composing, accept: KP_6, send: 6 }
+      - { when: composing, accept: KP_7, send: 7 }
+      - { when: composing, accept: KP_8, send: 8 }
+      - { when: composing, accept: KP_9, send: 9 }
+      - { when: composing, accept: KP_Decimal, send: period }
+
       # Emacs 风格编辑键默认关闭：组字时会抢占浏览器的 Ctrl+F、Ctrl+A、Ctrl+D 等快捷键
       # 如需启用，取消下面各行的注释
       # 来源：https://github.com/rime/rime-prelude/blob/master/key_bindings.yaml
@@ -91,10 +104,10 @@ patch:
 #      - { when: composing, accept: Control+v, send: Page_Down }
 
       # 输入方案快捷切换
-      # Linux/ibus 下 Shift+数字通常上报为 ! / @，两种写法都配上
-      - { when: always, accept: Control+Shift+1, select: wubi86_jidian_pinyin }
+      # Linux/ibus 下 Shift+数字通常上报为 ! / @ / #，两种写法都配上
+      - { when: always, accept: Control+Shift+1, select: wubi86_jidian_pinyin }   # 五笔拼音混输
       - { when: always, accept: Control+Shift+exclam, select: wubi86_jidian_pinyin }
-      - { when: always, accept: Control+Shift+2, select: rime_ice }
+      - { when: always, accept: Control+Shift+2, select: rime_ice }               # 雾凇拼音
       - { when: always, accept: Control+Shift+at, select: rime_ice }
 
   punctuator:
