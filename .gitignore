@@ -19,5 +19,11 @@ sync/
 # 大体积模型文件（用 Release / LFS 分发）
 wanxiang-lts-zh-hans.gram
 
+# 日语方案 kagiroi（GPLv3 + 180MB 词库，仅本地使用，不入仓库）
+kagiroi*
+lua/kagiroi/
+opencc/kagiroi_*
+kagiroi.txt
+
 # 保留本文件
 !.gitignore
