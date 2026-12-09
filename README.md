@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/platform-Windows_%7C_macOS_%7C_Linux-2EA44F?style=for-the-badge&logo=linux&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/五笔-86_版-F9826C?style=for-the-badge" alt="五笔 86">
   <img src="https://img.shields.io/badge/雾凇拼音-rime--ice-8A4FBE?style=for-the-badge" alt="雾凇拼音">
-</p>是经济
+</p>
 
 本五笔86输入方案由开源项目 [rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian) 修改而来，由于本项目对上游项目改动过大，所以单独维护。
 
@@ -345,7 +345,7 @@ translator:
 | 按键 | 输入中（正在打码） | 无输入时 |
 |---|---|---|
 | <kbd>Enter</kbd> | 上屏当前编码（原始字母） | 换行 |
-| <kbd>Shift</kbd> |  | 切换中英文 |
+| <kbd>Shift</kbd> | 输入大写+小写英文，按空格上屏 | 切换中英文 |
 | <kbd>Esc</kbd> | 清空当前输入（清码） | |
 
 - **Enter 上屏编码**：由 `default.custom.yaml` 的 `editor.bindings` 中 `Return: commit_raw_input` 实现，只把已输入的编码字母上屏，不切换英文。
