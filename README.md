@@ -475,7 +475,7 @@ translator:
 | <kbd>Ctrl</kbd>+<kbd>0</kbd> | 打开方案与选项菜单 | |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> | 切换到五笔拼音混输 | |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> | 切换到雾凇拼音 | |
-| <kbd>Shift</kbd> | 切换中英文 | 仅在无输入时生效，输入中不响应 |
+| <kbd>Shift</kbd> | 切换中英文 | 输入大写英文，按空格上屏 |
 | <kbd>Caps Lock</kbd> | 系统大小写锁定 | 不切换中英文 |
 | <kbd>V</kbd> + 分类码 | 输入符号（五笔方案） | 如 `Vsx` |
 | <kbd>v</kbd> + 分类码 | 输入符号（雾凇拼音） | 如 `vsx` |
